@@ -1,0 +1,4 @@
+== Scripts ==
+-rwxrwxrwx 1 codespace codespace 138 Nov  8 04:57 hello.sh
+== Default file ==
+== Week 2 file ==

@@ -1,1 +1,21 @@
+cd /workspaces/cis226-portfolio
+git pull
+mkdir -p week11-first-scripts
+cd week11-first-scripts
+printf '%s\n' 'source $VIMRUNTIME/defaults.vim' 'autocmd FileType * setlocal formatoptions-=cro' >> ~/.vimrc
+
+# Create hello.sh script
+cat <<'EOF' > hello.sh
+#!/bin/bash
+# hello.sh - my first script
+echo "Hello from Driftwood Books."
+bash hello.sh
+chmod +x hello.sh
+./hello.sh
+echo "My PID is $$ and my parent's PID is $PPID"
+EOF
+chmod +x hello.sh
+
+bash hello.sh
+./hello.sh
 

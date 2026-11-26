@@ -1,0 +1,64 @@
+    1  command -v vim > /dev/null || { sudo apt-get update && sudo apt-get install -y vim; }
+    2  cd /workspaces/cis226-portfolio/week10-text-tools
+    3  vim driftwood.conf
+    4  git status
+    5  wc -l driftwood.conf
+    6  vim driftwood.conf
+    7  cat > shelf.txt <<'EOF'
+Shelf A
+Sea Glass and Silence
+Sea Glass and Silence
+The Quiet Harbor
+Compass Rose
+TEMP
+TEMP
+TEMP
+Shelf B
+Tides of Tuesday
+EOF
+
+    8  vim shelf.txt
+    9  cat -n shelf.txt
+   10  vim ~/.vimrc
+   11  grep -n number ~/.vimrc
+   12  cp ~/.vimrc /workspaces/cis226-portfolio/week10-text-tools/vimrc
+   13  vim driftwood.conf
+   14  git diff
+   15  git add driftwood.conf
+   16  git commit -m "Fix bind address and tighten settings in driftwood.conf"
+   17  cd /workspaces/cis226-portfolio/week10-text-tools
+   18  sed 's/555-0142/555-0199/' site/page001.html
+   19  grep 555 site/page001.html
+   20  sed 's/http://driftwood-books.example/old-shop//' site/page001.html
+   21  sed 's|http://driftwood-books.example/old-shop/|https://driftwood-books.example/new-shop/|' site/page001.html
+   22  grep -l 555-0142 site/*.html | wc -l
+   23  sed -n '3,4p' site/page001.html
+   24  sed -n '/^<h1>/p' site/page001.html
+   25  sed -n '/^<!-- internal:/p' site/page001.html
+   26  sed -i 's/Driftwood/Dragonfly/g' site/*.html
+   27  grep -l Dragonfly site/*.html | wc -l
+   28  git status --short | head -3
+   29  git restore site
+   30  grep -l Dragonfly site/*.html | wc -l
+   31  sed -i 's/555-0142/555-0199/g' site/*.html
+   32  sed -i 's|http://driftwood-books.example/old-shop/|https://driftwood-books.example/new-shop/|g' site/*.html
+   33  sed -i '/^<!-- internal:/d' site/*.html
+   34  grep -l 555-0142 site/*.html | wc -l
+   35  grep -l 555-0199 site/*.html | wc -l
+   36  cat site/page001.html
+   37  git diff --shortstat
+   38  git add site
+   39  git commit -m "Update phone and link, remove staff notes on all pages"
+   40  awk -F, '{print $2, $3}' sales.csv | head -4
+   41  awk -F, 'NR>1 {print $2, $3*$4}' sales.csv
+   42  awk -F, 'NR>1 && $3>=5 {print $2, $3}' sales.csv
+   43  awk -F, 'NR>1 {total += $3*$4} END {printf "Revenue: $%.2f\n", total}' sales.csv
+   44  awk -F, 'NR>1 {books += $3} END {print books " books sold"}' sales.csv
+   45  awk -F, 'NR>1 && $5=="online" {t += $3*$4} END {printf "Online: $%.2f\n", t}' sales.csv
+   46  awk -F: '{print $1, $7}' /etc/passwd | head -5
+   47  awk -F: '{print $7}' /etc/passwd | sort | uniq -c | sort -rn
+   48  awk -F, 'NR>1 {t[$5] += $3*$4} END {for (c in t) printf "%s $%.2f\n", c, t[c]}' sales.csv | sort
+   49  cd /workspaces/cis226-portfolio/week10-text-tools
+   50  { echo "=== 1. Config ==="; grep -E "^(bind|debug|admin_page)" driftwood.conf; echo; echo "=== 2. Site ==="; echo "Pages with the OLD phone:"; grep -l 555-0142 site/*.html | wc -l; echo "Pages with the NEW phone:"; grep -l 555-0199 site/*.html | wc -l; echo; echo "=== 3. Sales ==="; awk -F, 'NR>1 {t+=$3*$4} END {printf "Revenue: $%.2f\n", t}' sales.csv; echo; echo "=== 4. Users ==="; awk -F: '{print $7}' /etc/passwd | sort | uniq -c | sort -rn | head -3; echo; echo "=== 5. Shelf ==="; cat -n shelf.txt; echo; } | tee week10_summary.txt
+   51  vim ../README.md
+   52  history > history-week10.txt

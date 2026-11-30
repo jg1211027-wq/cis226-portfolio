@@ -1,4 +1,21 @@
 == Scripts ==
--rwxrwxrwx 1 codespace codespace 138 Nov  8 04:57 hello.sh
+-rwxrwxrwx 1 codespace codespace  64 Nov 30 20:16 args.sh
+-rwxrwxrwx 1 codespace codespace 106 Nov 30 20:20 greeter.sh
+-rwxrwxrwx 1 codespace codespace 138 Nov 30 20:11 hello.sh
+-rwxrwxrwx 1 codespace codespace 707 Nov 30 21:14 opening-report.sh
 == Default file ==
+=== Driftwood Books: Morning Report ===
+Good morning, Sam. Today is Monday.
+Reading: sales.csv
+Sales: 6
+Books: 22
+Revenue: $286.23
+Online: $123.75
 == Week 2 file ==
+=== Driftwood Books: Morning Report ===
+Good morning, Sam. Today is Monday.
+Reading: sales-week2.csv
+Sales: 3
+Books: 12
+Revenue: $126.21
+Online: $48.75

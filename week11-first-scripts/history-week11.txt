@@ -1,52 +1,90 @@
-    1  shop="Driftwood Books"
-    2  echo "Welcome to $shop"
-    3  echo 'Welcome to $shop'
-    4  echo "$shop_sign"
-    5  echo "${shop}_sign"
-    6  shop2 = "Driftwood Books"
-    7  title=Sea Glass and Silence
-    8  bash -c 'echo "Child sees : [$shop]" '
-    9  export shop
-   10  bash -c 'echo "Child sees: [$shop]" '
-   11  today=$(date +%F)
-   12  echo "Today is $today"
-   13  f="/tmp/Sea Glass Report.txt"
-   14  touch "$f"
-   15  ls -l $f
-   16  ls -l "$f"
-   17  vim args.sh
-   18  chmod +x args.sh
-   19  ./args.sh Compass Rose
-   20  ./args.sh "Command Rose" 2026
-   21  vim greeter.sh
-   22  chmod +x greeter.sh
-   23  ./greeter.sh
-   24  echo Sam | ./greeter.sh
-   25  git add .
-   26  git commit -m "Add args.sh and greeter.sh"
-   27  vim sales.csv
-   28  vim sales-week2.csv
-   29  wc -l sales.csv sales-week2.csv
-   30  git add .
-   31  git commit -m "Add sales files"
-   32  vim opening-report.sh
-   33  chmod +x opening-report.sh
-   34  ./opening-report.sh
-   35  ./opening-report.sh sales-week2.csv
-   36  vim opening-report.sh
-   37  sales-week2.csv
-   38  ./sales-week2.csv
-   39  ./opening-report.sh
-   40  vim opening-report.sh
-   41  ./opening-report.sh
-   42  ./opening-report.sh sales-week2.csv
-   43  ./opening-report.sh no-such-file.csv
-   44  git add .
-   45  git commit -m "Add opening-report.sh with online revenue"
-   46  cd /workspaces/cis226-portfolio/week11-first-scripts
-   47  {   echo "== Scripts =="; ls -l *.sh;   echo "== Default file =="; echo "Sam" | ./opening-report.sh;   echo "== Week 2 file =="; echo "Sam" | ./opening-report.sh sales-week2.csv; } | tee week11_summary.txt
-   48  cd /workspaces/cis226-portfolio/week11-first-scripts
-   49  { echo "== Scripts =="; ls -l *.sh; echo "== Default file =="; echo "Sam" | ./opening-report.sh; echo "== Week 2 file =="; echo "Sam" | ./opening-report.sh sales-week2.csv; } | tee week11_summary.txt
-   50  week11_summary.txt
-   51  vim ../READ.md
-   52  history > history-week11.txt
+    1  cd /workspaces/cis226-portfolio
+    2  git pull
+    3  mkdir -p week12-decisions
+    4  cd week12-decisions
+    5  cp ../week11-first-scripts/opening-report.sh ../week11-first-scripts/sales.csv ../week11-first-scripts/sales-week2.csv .
+    6  ls
+    7  cd /workspaces/cis226-portfolio
+    8  git pull
+    9  mkdir -p week11-first-scripts
+   10  cd week11-first-scripts
+   11  echo 'source $VIMRUNTIME/defaults.vim' >> ~/.vimrc
+   12  echo 'autocmd FileType * setlocal formatoptions-=cro' >> ~/.vimrc
+   13  vim hello.sh
+   14  bash hello.sh
+   15  ./hello.sh
+   16  chmod +x hello.sh
+   17  ls -l hello.sh
+   18  echo "My shell's PID is $$"
+   19  ./hello.sh
+   20  git add .
+   21  git commit -m "Add hello.sh"
+   22  shop="Driftwood Books"
+   23  echo "Welcome to $shop"
+   24  echo 'Welcome to $shop'
+   25  echo "$shop_sign"
+   26  echo "${shop}_sign"
+   27  shop2 = "Driftwood Books"
+   28  title=Sea Glass and Silence
+   29  bash -c 'echo "Child sees: [$shop]"'
+   30  export shop
+   31  bash -c 'echo "Child sees: [$shop]"'
+   32  oday=$(date +%F)
+   33  echo "Today is $today"
+   34  f="/tmp/Sea Glass Report.txt"
+   35  touch "$f"
+   36  ls -l $f
+   37  ls -l "$f"
+   38  today=$(date +%F)
+   39  echo "Today is $today"
+   40  f="/tmp/Sea Glass Report.txt"
+   41  touch "$f"
+   42  ls -l $f
+   43  ls -l "$f"
+   44  vim args.sh
+   45  chmod +x args.sh
+   46  ./args.sh Compass Rose
+   47  ./args.sh "Compass Rose" 2026
+   48  vim greeter.sh
+   49  chmod +x greeter.sh
+   50  ./greeter.sh
+   51  echo Sam | ./greeter.sh
+   52  vim greeter.sh
+   53  echo Sam | ./greeter.sh
+   54  git add .
+   55  git commit -m "Add args.sh and greeter.sh"
+   56  vim sales.csv
+   57  vim sales-week2.csv
+   58  wc -l sales.csv sales-week2.csv
+   59  git add .
+   60  git commit -m "Add sales files"
+   61  vim opening-report.sh
+   62  chmod +x opening-report.sh
+   63  ./opening-report.sh
+   64  chmod +x opening-report.sh
+   65  ./opening-report.sh
+   66  ./opening-report.sh sales-week2.csv
+   67  chmod +x opening-report.sh
+   68  ./opening-report.sh
+   69  vim opening-report.sh
+   70  chmod +x opening-report.sh
+   71  ./opening-report.sh
+   72  vim opening-report.sh
+   73  chmod +x opening-report.sh
+   74  ./opening-report.sh
+   75  vim opening-report.sh
+   76  ./opening-report.sh
+   77  ./opening-report.sh sales-week2.csv
+   78  vim opening-report.sh
+   79  sales-week2.csv
+   80  ./opening-report.sh sales-week2.csv
+   81  vim opening-report.sh
+   82  ./opening-report.sh
+   83  ./opening-report.sh sales-week2.csv
+   84  ./opening-report.sh no-such-file.csv
+   85  git add .
+   86  git commit -m "Add opening-report.sh with online revenue"
+   87  d /workspaces/cis226-portfolio/week11-first-scripts
+   88  { echo "== Scripts =="; ls -l *.sh; echo "== Default file =="; echo "Sam" | ./opening-report.sh; echo "== Week 2 file =="; echo "Sam" | ./opening-report.sh sales-week2.csv; } | tee week11_summary.txt
+   89  vim ../README.md
+   90  history > history-week11.txt

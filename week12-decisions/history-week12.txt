@@ -1,0 +1,144 @@
+    1  bash -c 'exit 3'
+    2  echo $?
+    3  true
+    4  echo $?
+    5  false
+    6  echo $?
+    7  if [[ some test ]]; then
+    8  commands to run when the test passes
+    9  elif [[ another test ]]; then
+   10  commands to run when the second test passes
+   11  else
+   12  commands to run when nothing else passed
+   13  fi
+   14  [[ -f sales.csv ]]
+   15  echo $?
+   16  [[ -f no-such-file.csv ]]
+   17  echo $?
+   18  touch empty.csv
+   19  [[ -s empty.csv ]]
+   20  echo $?
+   21  [[ -s sales.csv ]]
+   22  echo $?
+   23  name="Sam"
+   24  [[ "$name" = "Sam" ]]
+   25  echo $?
+   26  [[ 22 -ge 20 ]]
+   27  echo $?
+   28  [[ 9 -ge 20 ]]
+   29  echo $?
+   30  vim file-check.sh
+   31  chmod +x file-check.sh
+   32  ./file-check.sh
+   33  ./file-check.sh sales-week2.csv
+   34  ./file-check.sh no-such-file.csv
+   35  echo $?
+   36  vim stock-check.sh
+   37  chmod +x stock-check.sh
+   38  ./stock-check.sh 0
+   39  ./stock-check.sh 3
+   40  ./stock-check.sh 12
+   41  git add .
+   42  git commit -m "Add file-check.sh and stock-check.sh"
+   43  cd /workspaces/cis226-portfolio/week12-decisions
+   44  ls
+   45  git add .
+   46  git commit -m "Add file-check.sh and stock-check.sh"
+   47  git push
+   48  git add .
+   49  git commit -m "Add file-check.sh and stock-check.sh"
+   50  cd /workspaces/cis226-portfolio
+   51  git pull
+   52  mkdir -p week12-decisions
+   53  cd week12-decisions
+   54  cp ../week11-first-scripts/opening-report.sh    ../week11-first-scripts/sales.csv    ../week11-first-scripts/sales-week2.csv .
+   55  ls
+   56  git add .
+   57  git commit -m "Start Week 12 with Lab 11 files"
+   58  [[ -f sales.csv ]]
+   59  echo $?
+   60  [[ -f no-such-file.csv ]]
+   61  echo $?
+   62  touch empty.csv
+   63  [[ -s empty.csv ]]
+   64  echo $?
+   65  [[ -s sales.csv ]]
+   66  echo $?
+   67  name="Sam"
+   68  [[ "$name" = "Sam" ]]
+   69  echo $?
+   70  [[ 22 -ge 20 ]]
+   71  echo $?
+   72  [[ 9 -ge 20 ]]
+   73  echo $?
+   74  chmod +x file-check.sh
+   75  ./file-check.sh
+   76  ./file-check.sh sales-week2.csv
+   77  ./file-check.sh no-such-file.csv
+   78  echo $?
+   79  chmod +x stock-check.sh
+   80  ./stock-check.sh 0
+   81  ./stock-check.sh 3
+   82  ./stock-check.sh 12
+   83  git add .
+   84  git commit -m "Add file-check.sh and stock-check.sh"
+   85  vim channel-note.sh
+   86  chmod +x channel-note.sh
+   87  ./channel-note.sh online
+   88  ./channel-note.sh shop
+   89  ./channel-note.sh market
+   90  ./channel-note.sh pigeon
+   91  echo $?
+   92  ./channel-note.sh
+   93  echo $?
+   94  vim confirm.sh
+   95  touch scratch.txt
+   96  chmod +x confirm.sh
+   97  ./confirm.sh
+   98  ls scratch.txt
+   99  ./confirm.sh
+  100  ls scratch.txt
+  101  ./confirm.sh
+  102  ls scratch.txt
+  103  git add .
+  104  git commit -m "Add channel-note.sh and confirm.sh"
+  105  cp sales.csv sales.bak && echo "Backup worked."
+  106  cp no-such-file.csv oops.bak && echo "Backup worked."
+  107  cp no-such-file.csv oops.bak || echo "Backup FAILED. Do not delete anything!"
+  108  cp no-such-file.csv oops.bak ; echo "Now deleting the originals..."
+  109  cp no-such-file.csv oops.bak && echo "Now deleting the originals..."
+  110  rm -f sales.bak
+  111  vim safe-demo.sh
+  112  chmod +x safe-demo.sh
+  113  ./safe-demo.sh
+  114  sed -i '1a set -e' safe-demo.sh
+  115  head -3 safe-demo.sh
+  116  ./safe-demo.sh
+  117  echo $
+  118  ackup_dir=""
+  119  echo "Would delete: $backup_dir/*"
+  120  bash -c 'echo "Hello, $nmae"'
+  121  bash -c 'set -u; echo "Hello, $nmae"'
+  122  bash -c 'false | true; echo "Without pipefail: $?"'
+  123  bash -c 'set -o pipefail; false | true; echo "With pipefail: $?"'
+  124  git add .
+  125  git commit -m "Add safe-demo.sh before upgrading the report"
+  126  sed -i '1a set -euo pipefail' opening-report.sh
+  127  head -3 opening-report.sh
+  128  vim opening-report.sh
+  129  cho "Sam" | ./opening-report.sh
+  130  echo "Sam" | ./opening-report.sh sales-week2.csv
+  131  cho "Sam" | ./opening-report.sh no-such-file.csv
+  132  echo $?
+  133  touch empty.csv
+  134  echo "Sam" | ./opening-report.sh empty.csv
+  135  echo $?
+  136  printf 'date,title,qty,price,channel\n' > header-only.csv
+  137  echo "Sam" | ./opening-report.sh header-only.csv
+  138  echo $?
+  139  git add .
+  140  git commit -m "Add file check, mood line, and safety switches to opening-report.sh"
+  141  cd /workspaces/cis226-portfolio/week12-decisions
+  142  { echo "== Scripts =="; ls -l *.sh; echo "== Good file =="; echo "Sam" | ./opening-report.sh; echo "exit code: $?"; echo "== Week 2 file =="; echo "Sam" | ./opening-report.sh sales-week2.csv; echo "exit code: $?"; echo "== Missing file =="; ./opening-report.sh no-such-file.csv 2>&1; echo "exit code: $?"; echo "== No sales =="; ./opening-report.sh header-only.csv 2>&1; echo "exit code: $?"; echo "== Channel note =="; ./channel-note.sh online; echo "exit code: $?"; } | tee week12_summary.txt
+  143  vim ../README.md
+  144  history > history-week12.txt

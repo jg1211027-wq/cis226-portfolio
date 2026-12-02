@@ -1,0 +1,126 @@
+    1  cd /workspaces/cis226-portfolio
+    2  git pull
+    3  mkdir -p week13-loops
+    4  cd week13-loops
+    5  cp ../week12-decisions/opening-report.sh ../week12-decisions/channel-note.sh ../week12-decisions/sales.csv ../week12-decisions/sales-week2.csv .
+    6  mv sales.csv sales-week1.csv
+    7  ls
+    8  cat > sales-week3.csv <<'EOF'
+date,title,qty,price,channel
+2026-11-16,Tide Pool Tales,5,8.50,online
+2026-11-17,Compass Rose,3,14.00,shop
+2026-11-18,Night Owl Atlas,4,11.25,market
+2026-11-19,Compass Rose,2,14.00,online
+EOF
+
+    9  cat > sales-week4.csv <<'EOF'
+date,title,qty,price,channel
+2026-11-23,Tide Pool Tales,1,8.50,shop
+2026-11-24,Night Owl Atlas,2,11.25,online
+EOF
+
+   10  touch empty.csv
+   11  printf 'date,title,qty,price,channel\n' > header-only.csv
+   12  ls
+   13  git add .
+   14  git commit -m "Start Week 13 with Lab 12 files and new sales data"
+   15  for item in the list of things; do commands that use $item; done
+   16  for f in /etc/passwd /no-such-file; do if [[ -e $f ]]; then echo "found $f"; else echo "missing $f"; fi; done
+   17  for channel in online shop market; do echo "== $channel =="; ./channel-note.sh "$channel"; done
+   18  for f in sales-week*.csv; do echo "$f has $(wc -l < "$f") lines"; done
+   19  n=1
+   20  while [[ $n -le 3 ]]; do echo "Box $n packed"; n=$((n + 1)); done
+   21  n=1
+   22  while [[ $n -le 3 ]]; do echo "Box $n packed"; done | head -5
+   23  tail -n +2 sales-week1.csv | cut -d, -f2 | while read -r title; do echo "Shelf check: $title"; done
+   24  n=1
+   25  until [[ $n -gt 3 ]]; do echo "Box $n packed"; n=$((n + 1)); done
+   26  vim ask-channel.sh
+   27  chmod +x ask-channel.sh
+   28  ./ask-channel.sh
+   29  echo $?
+   30  ./ask-channel.sh
+   31  echo $?
+   32  git add .
+   33  git commit -m "Add ask-channel.sh with an until loop"
+   34  channels=(online shop market)
+   35  echo "${channels[0]}"
+   36  echo "${channels[1]}"
+   37  echo "${channels[@]}"
+   38  echo "${#channels[@]}"
+   39  channels+=(phone)
+   40  for c in "${channels[@]}"; do echo "== $c =="; ./channel-note.sh "$c" || echo "(no note for $c)"; done
+   41  files=(sales-week*.csv)
+   42  echo "${#files[@]} files"
+   43  echo "${files[0]}"
+   44  echo "${files[-1]}"
+   45  titles=("Tide Pool Tales" "Night Owl Atlas")
+   46  echo "Count: ${#titles[@]}"
+   47  for t in ${titles[@]}; do echo "[$t]"; done
+   48  for t in "${titles[@]}"; do echo "[$t]"; done
+   49  printf '%s\n' online shop market | xargs -n 1 ./channel-note.sh
+   50  printf '%s\n' online pigeon market | xargs -n 1 ./channel-note.sh
+   51  echo $?
+   52  ls sales-week*.csv | xargs wc -l
+   53  mkdir -p backup
+   54  ls sales-week*.csv | xargs -I{} echo cp {} backup/{}.bak
+   55  ls sales-week*.csv | xargs -I{} cp {} backup/{}.bak
+   56  ls backup
+   57  ls backup/*.bak | xargs rm
+   58  rmdir backup
+   59  vim packing-notes.sh
+   60  chmod +x packing-notes.sh
+   61  ./packing-notes.sh
+   62  git add .
+   63  git commit -m "Add packing-notes.sh using an array"
+   64  name() { commands that can use $1, $2, and so on; }
+   65  greet() { echo "Welcome to Driftwood Books, $1!"; }
+   66  greet Sam
+   67  greet Alex
+   68  count=100
+   69  add_one() { local count=1; count=$((count + 1)); echo "inside: $count"; }
+   70  add_one
+   71  echo "outside: $count"
+   72  is_busy() { [[ $1 -ge 20 ]]; }
+   73  is_busy 22; echo $?
+   74  is_busy 9; echo $?
+   75  if is_busy 25; then echo "Busy week!"; fi
+   76  bash -c 'set -e; f() { return 2; }; f; echo "still alive"'
+   77  bash -c 'set -e; f() { return 2; }; if f; then echo ok; else echo handled; fi; echo "still alive"'
+   78  vim report-all.sh
+   79  chmod +x report-all.sh
+   80  ./report-all.sh --help
+   81  ./report-all.sh
+   82  echo $?
+   83  ./report-all.sh no-such-folder
+   84  echo $?
+   85  mkdir -p empty-folder
+   86  ./report-all.sh empty-folder
+   87  echo $?
+   88  rmdir empty-folder
+   89  git add .
+   90  git commit -m "Add report-all.sh with functions"
+   91  vim broken-tally.sh
+   92  chmod +x broken-tally.sh
+   93  ./broken-tally.sh
+   94  git add .
+   95  git commit -m "Add broken-tally.sh (bugs on purpose)"
+   96  bash -n broken-tally.sh
+   97  echo $?
+   98  bash -x ./broken-tally.sh 2>&1 | head -7
+   99  bash -x ./broken-tally.sh 2>&1 | grep 'total='
+  100  vim broken-tally.sh
+  101  ./broken-tally.sh | tail -1
+  102  bash -x ./broken-tally.sh 2>&1 | grep 'total='
+  103  vim broken-tally.sh
+  104  ./broken-tally.sh
+  105  git mv broken-tally.sh tally.sh
+  106  sed -i '2s/broken-tally.sh/tally.sh/' tally.sh
+  107  head -2 tally.sh
+  108  ./tally.sh | tail -1
+  109  git add .
+  110  git commit -m "Fix tally bugs found with bash -x"
+  111  cd /workspaces/cis226-portfolio/week13-loops
+  112  { echo "== Scripts =="; ls -l *.sh; echo "== Report on every file =="; ./report-all.sh 2>&1; echo "exit code: $?"; echo "== Missing folder =="; ./report-all.sh no-such-folder 2>&1; echo "exit code: $?"; echo "== Fixed tally =="; ./tally.sh; echo "exit code: $?"; echo "== Packing notes =="; ./packing-notes.sh; } | tee week13_summary.txt
+  113  vim ../README.md
+  114  history > history-week13.txt

@@ -1,0 +1,3 @@
+First choice: Back up with a heartbeat
+Backup Idea: Disk space watchdog
+Why: My Codespaced filled up once and I did not notice until a build failed.

@@ -1,0 +1,42 @@
+== Scripts ==
+-rwxrwxrwx 1 codespace codespace 1305 Dec  5 05:02 check-plan.sh
+-rwxrwxrwx 1 codespace codespace  250 Dec  5 04:43 spike.sh
+== Plan check ==
+check-plan: OK Problem - 53 words
+check-plan: OK What it does - 67 words
+check-plan: OK How it works - 54 words
+check-plan: OK What can go wrong - 51 words
+check-plan: OK How I will test it - 60 words
+check-plan: OK Week 15 schedule - 66 words
+check-plan: Done: 6 of 6 sections OK, 384 words.
+exit code: 0
+== Starter template ==
+check-plan: MISSING Problem - 0 words, need at least 10
+check-plan: MISSING What it does - 0 words, need at least 10
+check-plan: MISSING How it works - 0 words, need at least 10
+check-plan: MISSING What can go wrong - 0 words, need at least 10
+check-plan: MISSING How I will test it - 0 words, need at least 10
+check-plan: MISSING Week 15 schedule - 0 words, need at least 10
+check-plan: Done: 0 of 6 sections OK, 28 words.
+exit code: 3
+== Missing file ==
+Error: 'no-such-plan.md' is not a file.
+exit code: 1
+== Empty file ==
+Error: 'blank.md' is empty.
+exit code: 2
+== Spike output ==
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+testdata/backup-2-20261205-044331.tar.gz
+testdata/backup-1-20261205-044330.tar.gz
+== Plan size ==
+384 PLAN.md

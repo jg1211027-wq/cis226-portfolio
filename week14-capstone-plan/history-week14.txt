@@ -1,0 +1,56 @@
+    1  cd /workspaces/cis226-portfolio
+    2  git pull
+    3  mkdir -p week14-capstone-plan
+    4  cd week14-capstone-plan
+    5  wc -l ../week13-loops/report-all.sh
+    6  vim choice.txt
+    7  git add .
+    8  git commit -m "Choose my Capstone project"
+    9  mkdir -p testdata
+   10  vim spike.sh
+   11  chmod +x spike.sh
+   12  ./spike.sh 2>&1 | tee spike-output.txt
+   13  bash -x ./spike.sh
+   14  2>&1 | head -20
+   15  git add spike.sh spike-output.txt
+   16  git commit -m "Add spike for the riskiest step"
+   17  cat > PLAN.md <<'EOF'
+# Capstone Plan
+## Problem
+## What it does
+## How it works
+## What can go wrong
+## How I will test it
+## Week 15 schedule
+EOF
+
+   18  cp PLAN.md PLAN-starter.md
+   19  ls
+   20  vim check-plan.sh
+   21  chmod +x check-plan.sh
+   22  ./check-plan.sh --help
+   23  ./check-plan.sh
+   24  echo $?
+   25  ./check-plan.sh no-such-plan.md
+   26  echo $?
+   27  touch blank.md
+   28  ./check-plan.sh blank.md
+   29  echo $?
+   30  rm blank.md
+   31  git add check-plan.sh PLAN.md PLAN-starter.md
+   32  git commit -m "Add check-plan.sh and the plan starter"
+   33  vim PLAN.md
+   34  ./check-plan.sh
+   35  echo $?
+   36  ./check-plan.sh
+   37  echo $?
+   38  wc -w PLAN.md
+   39  git add PLAN.md
+   40  git commit -m "Write the Capstone plan"
+   41  cd /workspaces/cis226-portfolio/week14-capstone-plan
+   42  pwd
+   43  rm -r testdata
+   44  ls
+   45  { echo "== Scripts =="; ls -l *.sh; echo "== Plan check =="; ./check-plan.sh 2>&1; echo "exit code: $?"; echo "== Starter template =="; ./check-plan.sh PLAN-starter.md 2>&1; echo "exit code: $?"; echo "== Missing file =="; ./check-plan.sh no-such-plan.md 2>&1; echo "exit code: $?"; echo "== Empty file =="; touch blank.md; ./check-plan.sh blank.md 2>&1; echo "exit code: $?"; rm blank.md; echo "== Spike output =="; cat spike-output.txt; echo "== Plan size =="; wc -w PLAN.md; } | tee week14_summary.txt
+   46  vim ../README.md
+   47  history > history-week14.txt

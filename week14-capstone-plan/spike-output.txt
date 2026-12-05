@@ -1,0 +1,12 @@
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+tar: testdata/sales.csv: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+testdata/backup-2-20261205-044331.tar.gz
+testdata/backup-1-20261205-044330.tar.gz
